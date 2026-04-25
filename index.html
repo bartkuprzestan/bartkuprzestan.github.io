@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bartek Przestań — podróże, fotografia, opowieści</title>
-  <meta name="description" content="Blog podróżniczo-reportażowy Bartka Przestania. Piesze wyprawy, fotografia, prelekcje i historie z drogi." />
+  <meta name="description" content="Blog podróżniczy Bartka: piesze wyprawy, fotografia i historie z drogi.">
   <style>
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #090909;
-      color: #f4f0e8;
+      font-family: Arial, sans-serif;
+      background: #0b0b0b;
+      color: #f5f1e8;
       line-height: 1.6;
     }
 
@@ -24,64 +24,308 @@
       text-decoration: none;
     }
 
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
     .container {
-      width: min(1120px, 92%);
+      width: 90%;
+      max-width: 1100px;
       margin: 0 auto;
     }
 
     header {
       position: fixed;
       top: 0;
-      left: 0;
       width: 100%;
-      z-index: 10;
-      background: rgba(9, 9, 9, 0.78);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(0,0,0,0.85);
+      padding: 20px 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
 
     nav {
-      height: 72px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .logo {
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      font-weight: bold;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      font-size: 0.9rem;
+      font-size: 14px;
     }
 
     .nav-links {
       display: flex;
-      gap: 24px;
-      font-size: 0.92rem;
-      color: #d6d0c8;
-    }
-
-    .nav-links a:hover {
-      color: #ffffff;
+      gap: 20px;
+      font-size: 14px;
     }
 
     .hero {
       min-height: 100vh;
       display: flex;
       align-items: center;
-      padding: 120px 0 70px;
+      padding-top: 100px;
       background:
-        linear-gradient(120deg, rgba(9,9,9,0.95) 0%, rgba(9,9,9,0.70) 48%, rgba(9,9,9,0.20) 100%),
-        url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80') center/cover;
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+        url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
     }
 
     .hero-content {
-      max-width: 760px;
+      max-width: 700px;
     }
 
+    .tag {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      font-size: 14px;
+      color: #d8d0c3;
+    }
+
+    h1 {
+      font-size: clamp(42px, 8vw, 90px);
+      line-height: 0.95;
+      margin-bottom: 25px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #ddd6ca;
+      margin-bottom: 30px;
+      max-width: 600px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #f5f1e8;
+      color: #111;
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    h2 {
+      font-size: clamp(30px, 5vw, 56px);
+      margin-bottom: 20px;
+    }
+
+    .section-desc {
+      color: #c7bfb2;
+      margin-bottom: 35px;
+      max-width: 700px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .trip-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .trip-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .trip-card-content {
+      padding: 20px;
+    }
+
+    .trip-card h3 {
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .trip-card p {
+      color: #cfc7bb;
+    }
+
+    .contact {
+      text-align: center;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 50px 25px;
+    }
+
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: #8f877f;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#start" class="logo">Bartek Przestań</a>
+        <div class="nav-links">
+          <a href="#o-mnie">O mnie</a>
+          <a href="#wyprawy">Wyprawy</a>
+          <a href="#blog">Blog</a>
+          <a href="#kontakt">Kontakt</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="start">
+    <div class="container">
+      <div class="hero-content">
+        <span class="tag">Podróże • fotografia • opowieści z drogi</span>
+        <h1>Idę, żeby odpocząć.</h1>
+        <p>
+          Blog podróżniczo-reportażowy o długich trasach, pustych plażach, ciężkim plecaku,
+          fotografiach i historiach, które dzieją się pomiędzy jednym bezpiecznym portem a drugim.
+        </p>
+        <div class="buttons">
+          <a href="#blog" class="btn btn-primary">Czytaj bloga</a>
+          <a href="#wyprawy" class="btn btn-secondary">Zobacz wyprawy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="o-mnie">
+    <div class="container">
+      <h2>O mnie</h2>
+      <p class="section-desc">
+        Nazywam się Bartek. Fotografuję, podróżuję i zapisuję historie z miejsc, do których najczęściej dociera się powoli — pieszo, autem, z plecakiem albo aparatem w ręku.
+      </p>
+
+      <div class="card">
+        <p>
+          Ten blog to miejsce, w którym łączę piesze wyprawy, fotografię, refleksje z drogi i materiały do prelekcji.
+          Interesują mnie nie tylko wielkie widoki, ale też drobne rzeczy po drodze: puste plaże, dziwne znaki, stare tabliczki i krótkie rozmowy z przypadkowymi ludźmi.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="wyprawy">
+    <div class="container">
+      <h2>Wyprawy</h2>
+      <p class="section-desc">
+        Najważniejsze trasy, które z czasem rozwiniesz w osobne wpisy, galerie i historie.
+      </p>
+
+      <div class="grid-3">
+        <div class="trip-card">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1000&q=80" alt="Camino">
+          <div class="trip-card-content">
+            <h3>Camino de Santiago</h3>
+            <p>900 km pieszej drogi od Saint-Jean-Pied-de-Port do Fisterry i Muxíi.</p>
+          </div>
+        </div>
+
+        <div class="trip-card">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" alt="Morze">
+          <div class="trip-card-content">
+            <h3>Żarnowiec → Świnoujście</h3>
+            <p>12 dni, około 360 km i wszystkie możliwe odcienie polskiego, wiosennego morza.</p>
+          </div>
+        </div>
+
+        <div class="trip-card">
+          <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1000&q=80" alt="Skandynawia">
+          <div class="trip-card-content">
+            <h3>Skandynawia</h3>
+            <p>31 dni w trasie przez kraje bałtyckie, Finlandię, Norwegię i Danię.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog">
+    <div class="container">
+      <h2>Blog</h2>
+      <p class="section-desc">
+        Tu będą pojawiać się wpisy z tras, refleksje, poradniki sprzętowe i historie z drogi.
+      </p>
+
+      <div class="card">
+        <h3 style="margin-bottom: 12px;">A gdzie Pan tak idzie z tym ciężkim plecakiem?</h3>
+        <p>
+          Krótka opowieść z trasy Żarnowiec — Świnoujście o odpoczynku, który czasem wymaga przejścia kilkuset kilometrów.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 12px;">Co zabrać na długą pieszą trasę?</h3>
+        <p>
+          Lista rzeczy, które naprawdę mają znaczenie, gdy plecak zaczyna ważyć więcej niż powinien.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="container">
+      <div class="contact">
+        <h2>Prelekcje, zdjęcia, współprace</h2>
+        <p class="section-desc" style="margin: 0 auto 25px auto;">
+          Jeżeli chcesz zaprosić mnie na prelekcję, pokaz filmu, wydarzenie albo porozmawiać o współpracy fotograficznej — napisz.
+        </p>
+        <div class="buttons" style="justify-content: center;">
+          <a href="mailto:twojmail@example.com" class="btn btn-primary">Napisz maila</a>
+          <a href="https://instagram.com/bartku.przestan" target="_blank" class="btn btn-secondary">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Bartek Przestań — podróże, fotografia i opowieści z drogi.
+  </footer>
+
+</body>
 </html>
